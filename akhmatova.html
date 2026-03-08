@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анна Ахматова</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="header__back">← На главную</a>
+    <h1 class="header__title" id="pageTitle"></h1>
+    <p  class="header__subtitle" id="pageYears"></p>
+  </header>
+
+  <div class="container">
+    <div class="poet-page">
+
+      <!-- Левая колонка -->
+      <div class="poet-left">
+        <div class="poet-photo" id="poetPhoto"></div>
+        <div class="poet-info">
+          <div class="poet-info__label">Биография</div>
+          <div class="poet-info__bio" id="poetBio"></div>
+        </div>
+      </div>
+
+      <!-- Правая колонка -->
+      <div class="poet-right">
+        <div class="poem-card">
+          <div class="poem-card__label">Известное стихотворение</div>
+          <div class="poem-card__title" id="poemTitle"></div>
+          <div class="poem-card__text" id="poemText"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Кнопки -->
+    <div class="bottom-nav">
+      <a href="index.html" class="btn btn--secondary">← На главную</a>
+      <a href="analysis-akhmatova.html" class="btn btn--primary">Анализ произведения →</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Лирика Серебряного века &middot; учебный проект
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const poet = DATA.akhmatova;
+
+    document.getElementById('pageTitle').textContent = poet.name;
+    document.getElementById('pageYears').textContent = poet.years;
+    document.getElementById('poetBio').textContent   = poet.bio;
+    document.getElementById('poemTitle').textContent  = poet.poemTitle;
+    document.getElementById('poemText').textContent   = poet.poem;
+
+    document.getElementById('poetPhoto').innerHTML = `
+      <img src="${poet.photo}" alt="${poet.name}"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="poet-photo__placeholder" style="display:none;">📷</div>`;
+  </script>
+
+</body>
+</html>

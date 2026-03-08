@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лирика Серебряного века</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="header__title" id="mainTitle"></h1>
+    <p  class="header__subtitle" id="mainSubtitle"></p>
+  </header>
+
+  <div class="container">
+    <div class="hero" id="heroCards"></div>
+  </div>
+
+  <footer class="footer">
+    Лирика Серебряного века &middot; Липатов Артём
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    document.getElementById('mainTitle').textContent    = DATA.mainTitle;
+    document.getElementById('mainSubtitle').textContent = DATA.mainSubtitle;
+
+    function makeCard(poet, link) {
+      return `
+        <a href="${link}" class="hero-card">
+          <div class="hero-card__img-wrap">
+            <img src="${poet.photo}"
+                 alt="${poet.name}"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hero-card__placeholder" style="display:none;">📷</div>
+          </div>
+          <div class="hero-card__body">
+            <div class="hero-card__name">${poet.name}</div>
+            <div class="hero-card__years">${poet.years}</div>
+            <div class="hero-card__hint">Узнать больше →</div>
+          </div>
+        </a>`;
+    }
+
+    document.getElementById('heroCards').innerHTML =
+      makeCard(DATA.akhmatova, 'akhmatova.html') +
+      makeCard(DATA.tsvetaeva, 'tsvetaeva.html');
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анализ — Цветаева</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="tsvetaeva.html" class="header__back">← Назад</a>
+    <h1 class="header__title" id="analysisTitle"></h1>
+  </header>
+
+  <div class="container">
+    <div class="analysis">
+      <p class="analysis__poem-ref" id="poemRef"></p>
+      <div id="analysisBlocks"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <a href="tsvetaeva.html" class="btn btn--secondary">← Назад к Цветаевой</a>
+      <a href="index.html" class="btn btn--primary">На главную</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Лирика Серебряного века &middot; учебный проект
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const poet = DATA.tsvetaeva;
+
+    document.getElementById('analysisTitle').textContent = poet.analysisTitle;
+    document.getElementById('poemRef').textContent       = 'Стихотворение: ' + poet.poemTitle;
+
+    document.getElementById('analysisBlocks').innerHTML = poet.analysis.map(block => `
+      <div class="analysis-block">
+        <div class="analysis-block__heading">${block.heading}</div>
+        <div class="analysis-block__text">${block.text}</div>
+      </div>
+    `).join('');
+  </script>
+
+</body>
+</html>
